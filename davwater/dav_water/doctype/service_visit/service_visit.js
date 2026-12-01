@@ -45,9 +45,10 @@ frappe.ui.form.on('Service Visit', {
         frm.page.set_inner_btn_group_as_primary(__('Create'));
         frm.set_query('contact_person', function(doc) {
 			return {
-				query: "erpnext.selling.doctype.customer.customer.get_customer_primary_contact",
+				query: "erpnext.selling.doctype.customer.customer.get_customer_primary",
 				filters: {
-					'customer': doc.customer
+					'customer': doc.customer,
+					'type': 'Contact'
 				}
 			}
 		})
