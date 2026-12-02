@@ -26,9 +26,10 @@ frappe.ui.form.on('Callout', {
 		})
 		frm.set_query('customer_address', function(doc) {
 			return {
+				query: "erpnext.selling.doctype.customer.customer.get_customer_primary",
 				filters: {
-					'link_doctype': 'Customer',
-					'link_name': doc.customer
+					'customer': doc.customer,
+					'type': 'Address'
 				}
 			}
 		})
